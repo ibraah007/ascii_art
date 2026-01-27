@@ -5,7 +5,6 @@ import (
 	"os"
 )
 
-
 func LoadBanner(filename string) [][]string {
 	data, _ := os.ReadFile(filename)
 
