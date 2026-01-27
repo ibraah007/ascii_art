@@ -9,7 +9,7 @@ import (
 func main() {
 	text := os.Args[1]
 
-	if len(os.Args[1]) < 1 || os.Args[1] == "" {
+	if len(os.Args) < 2 || os.Args[1] == "" {
 		return
 	}
 
@@ -18,41 +18,38 @@ func main() {
 		return
 	} 
 
-
-	banner, err := os.ReadFile("standard.txt")
-	if err != nil {
-		panic(err)
+	letters := LoadBanner("standard.txt")
+	
+	for _, line := range strings.Split(text, "\\n") {
+		RenderChars(line, letters)
 	}
+
+
+	
+}
+
+func LoadBanner(filename string) [][]string {
+	data, _ := os.ReadFile(filename)
+
 	letters := [][]string{}
-	char := []string(nil)
-	count := 1
+	char := []string{}
+	start := 0
 
-	start := 1
-	for i := 1; i < len(banner); i++ {
-		if banner[i] == '\n' {
-			count++
-			char = append(char, string(banner[start:i]))
+	for i := 0; i < len(data); i++ {
+		if data[i] == '\n' {
+			char = append(char, string(data[start:i]))
 			start = i + 1
-		}
 
-		if count == 9 {
-			letters = append(letters, char)
-			char = []string(nil)
-			count = 0
+			if len(char) == 9 {
+				letters = append(letters, char)
+				char = []string{}
+			}
 		}
 	}
 
-	textWithNewLine := strings.Split(text,"\\n")
-	
-	 if len(textWithNewLine) == 1 {
-	 	RenderChars(textWithNewLine[0],letters)
-	 } else {
-		for _, v := range textWithNewLine{
-			RenderChars(v,letters)
-		}
-	 }
+	fmt.Println(len(letters))
 
-	
+	return letters
 }
 
 func RenderChars(text string, letters [][]string) {
