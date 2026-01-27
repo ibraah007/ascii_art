@@ -3,10 +3,21 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
 	text := os.Args[1]
+
+	if len(os.Args[1]) < 1 || os.Args[1] == "" {
+		return
+	}
+
+	if os.Args[1] == "\\n" {
+		fmt.Println()
+		return
+	} 
+
 
 	banner, err := os.ReadFile("standard.txt")
 	if err != nil {
@@ -31,12 +42,26 @@ func main() {
 		}
 	}
 
+	textWithNewLine := strings.Split(text,"\\n")
+	
+	 if len(textWithNewLine) == 1 {
+	 	RenderChars(textWithNewLine[0],letters)
+	 } else {
+		for _, v := range textWithNewLine{
+			RenderChars(v,letters)
+		}
+	 }
+
+	
+}
+
+func RenderChars(text string, letters [][]string) {
 	for i := range 8 {
 		for _, v := range text {
-			fmt.Print(letters[int(v)-32][i])
+				fmt.Print(letters[int(v)-32][i])
+
 		}
 
 		fmt.Println()
 	}
 }
-
