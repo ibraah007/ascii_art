@@ -188,7 +188,7 @@ func TestRenderChars_MultipleCharacters(t *testing.T) {
 		if c == '\n' {
 			line := output[start:i]
 			if len(line) != 5 {
-				t.Errorf("Line %d should have 5 characters, got %d: '%s'", 
+				t.Errorf("Line %d should have 5 characters, got %d: '%s'",
 					lineCount, len(line), line)
 			}
 			start = i + 1

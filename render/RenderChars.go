@@ -2,7 +2,6 @@ package render
 
 import "fmt"
 
-
 func RenderChars(text string, letters [][]string) {
 	for i := range 8 {
 		for _, v := range text {
