@@ -1,7 +1,6 @@
 package banner
 
 import (
-	"fmt"
 	"os"
 )
 
@@ -12,7 +11,7 @@ func LoadBanner(filename string) [][]string {
 	char := []string{}
 	start := 0
 
-	for i := 0; i < len(data); i++ {
+	for i := 1; i < len(data); i++ {
 		if data[i] == '\n' {
 			char = append(char, string(data[start:i]))
 			start = i + 1
@@ -23,8 +22,6 @@ func LoadBanner(filename string) [][]string {
 			}
 		}
 	}
-
-	fmt.Println(len(letters))
 
 	return letters
 }
