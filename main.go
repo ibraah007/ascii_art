@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	lb "ascii-art/banner"
+	rc "ascii-art/render"
 )
 
 func main() {
@@ -44,16 +45,7 @@ func main() {
 	}
 
 	for _, line := range strings.Split(text, "\\n") {
-		RenderChars(line, letters)
+		rc.RenderChars(line, letters)
 	}
 }
 
-func RenderChars(text string, letters [][]string) {
-	for i := range 8 {
-		for _, v := range text {
-			fmt.Print(letters[int(v)-32][i])
-		}
-
-		fmt.Println()
-	}
-}
