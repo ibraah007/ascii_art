@@ -5,8 +5,8 @@ import (
 	"os"
 	"strings"
 
-	lb "ascii-art/banner"
-	rc "ascii-art/render"
+	lb "ascii-art/pkg/banner"
+	rc "ascii-art/pkg/render"
 )
 
 func main() {
