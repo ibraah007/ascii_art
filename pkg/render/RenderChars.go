@@ -3,7 +3,7 @@ package render
 import "fmt"
 
 func RenderChars(text string, letters [][]string) {
-	if text == ""{
+	if text == "" {
 		fmt.Println()
 		return
 	}
