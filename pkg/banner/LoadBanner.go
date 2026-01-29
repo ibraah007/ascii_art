@@ -9,7 +9,7 @@ func LoadBanner(filename string) [][]string {
 
 	letters := [][]string{}
 	char := []string{}
-	start := 0
+	start := 1
 
 	for i := 1; i < len(data); i++ {
 		if data[i] == '\n' {
