@@ -22,6 +22,7 @@ func LoadBanner(filename string) [][]string {
 			}
 		}
 	}
+	letters = append(letters,char)
 
 	return letters
 }
